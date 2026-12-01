@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Backend & Full-Stack Off-Campus Internship Roadmap</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', ' system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .subtopic-row {
+      transition: all 0.15s ease;
+    }
+    .subtopic-row:hover {
+      background: rgba(30, 41, 59, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Header & Readiness Bar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-500 flex items-center justify-center font-mono font-bold text-white shadow-lg shadow-indigo-500/20">
+              {J}
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Backend-First Full-Stack Roadmap</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  Off-Campus Internship Edition
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">Tailored for: Basic Java + Arrays &amp; Binary Search Done &rarr; Recursion &amp; JS Next &rarr; Spring Boot</p>
+            </div>
+          </div>
+          <button id="reset-progress-btn" type="button" class="lg:hidden text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Reset Default
+          </button>
+        </div>
+
+        <!-- Global Progress Counters -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <div class="text-xs">
+              <span class="text-slate-400 block">Subtopics Done</span>
+              <span id="header-subtopics-count" class="font-mono font-bold text-white text-sm">0 / 0</span>
+            </div>
+            <div class="w-24 sm:w-32 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="header-progress-pct" class="font-mono text-xs font-bold text-emerald-400">0%</span>
+          </div>
+
+          <div class="h-6 w-px bg-slate-800 hidden sm:block"></div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">Projects Built:</span>
+            <span id="header-projects-count" class="font-mono font-bold text-indigo-400">0 / 4</span>
+          </div>
+
+          <button id="reset-progress-btn-desktop" type="button" class="hidden lg:inline-flex text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Reset Default
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 mt-3 pt-2.5 border-t border-slate-800/80 overflow-x-auto custom-scroll" aria-label="Main Views">
+        <button type="button" data-tab="roadmap" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm">
+          1. Interactive Roadmap &amp; Subtopics
+        </button>
+        <button type="button" data-tab="projects" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+          2. Must-Build Portfolio Projects (4)
+        </button>
+        <button type="button" data-tab="internship" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+          3. Off-Campus Internship Playbook
+        </button>
+        <button type="button" data-tab="walkthrough" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+          4. How This App Works (Learn JS Step-by-Step)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: INTERACTIVE ROADMAP ==================== -->
+    <section id="view-roadmap" class="space-y-6">
+      <!-- Personalized Current Status Banner -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-slate-900/90 to-emerald-950/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Your Current Starting Line (Pre-Checked!)
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Completed: Basic Java, Arrays, Binary Search, HTML &amp; CSS &bull; Active Now: Recursion &amp; JavaScript
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+              To land an off-campus Backend-heavy Full-Stack internship, your winning stack is <strong class="text-white">Java + Spring Boot + PostgreSQL + Redis</strong> on the backend, paired with <strong class="text-white">JavaScript + React</strong> on the frontend, backed by <strong class="text-white">DSA in Java</strong> for Online Assessments (OAs). Click any topic card below to expand its subtopics, study notes, and practice targets.
+            </p>
+          </div>
+          <div class="flex sm:flex-row md:flex-col gap-2 shrink-0">
+            <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              Expand All Topics
+            </button>
+            <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              Collapse All
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Track Progress Mini-Cards -->
+        <div id="track-summary-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800/80">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Controls: Search, Track Filter, Status Filter -->
+      <div class="glass-card rounded-xl p-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <!-- Track Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scroll" id="track-filter-container">
+          <button type="button" data-track="all" class="track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap transition">
+            All Tracks (16 Topics)
+          </button>
+          <button type="button" data-track="dsa" class="track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            DSA in Java
+          </button>
+          <button type="button" data-track="frontend" class="track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            Frontend (HTML/CSS/JS/React)
+          </button>
+          <button type="button" data-track="backend" class="track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            Java &amp; Spring Boot Backend
+          </button>
+          <button type="button" data-track="db-sys" class="track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            DBs, Docker &amp; System Design
+          </button>
+        </div>
+
+        <!-- Search & Status Filter -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              type="text"
+              id="roadmap-search-input"
+              placeholder="Search topic, subtopic, or concept..."
+              class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-lg pl-3 pr-8 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button type="button" id="clear-search-btn" title="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold">
+              &times;
+            </button>
+          </div>
+          <select id="status-filter-select" aria-label="Filter by completion status" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            <option value="all">All Subtopics</option>
+            <option value="pending">Remaining Only</option>
+            <option value="completed">Completed Only</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Roadmap Phases & Topics Container -->
+      <div id="roadmap-topics-container" class="space-y-4">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MUST-BUILD PORTFOLIO PROJECTS ==================== -->
+    <section id="view-projects" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-slate-900/95 to-indigo-950/40 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Top 1% Off-Campus Resume Architecture
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">High-Signal Backend &amp; Full-Stack Projects That Beat 99% of Applicants</h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-4xl">
+              Off-campus recruiters reject generic CRUD clones (basic To-Do apps, simple blog APIs, or plain E-Commerce carts). To get shortlisted at product companies and high-growth startups, your projects must solve <strong class="text-white">real production backend problems</strong>: <span class="text-emerald-300">Double-Entry FinTech Ledgers, Idempotency Keys, Distributed Rate Limiting (Redis Lua), Concurrency Locking, Sandboxed Code Execution Queues, and Vector RAG</span>.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 shrink-0 text-xs">
+            <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-500/30">
+              <div class="font-bold text-rose-300">What 95% Build (Ignored)</div>
+              <ul class="text-slate-300 mt-1 space-y-0.5 text-[11px]">
+                <li>&times; Basic CRUD To-Do / Notes App</li>
+                <li>&times; Plain E-Commerce Cart without locks</li>
+                <li>&times; Weather / Movie API Wrapper</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
+              <div class="font-bold text-emerald-300">What You Will Build (Shortlisted)</div>
+              <ul class="text-slate-200 mt-1 space-y-0.5 text-[11px]">
+                <li>&check; ACID Double-Entry FinTech Ledger</li>
+                <li>&check; Redis Lua Rate-Limiter &amp; Webhook DLQ</li>
+                <li>&check; 100-Thread Lock-Safe Ticketing &amp; Judge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Category Filter Pills -->
+        <div class="flex items-center gap-1.5 pt-3 border-t border-slate-800/80 overflow-x-auto custom-scroll" id="project-category-filters">
+          <button type="button" data-proj-cat="all" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white whitespace-nowrap transition">
+            All 6 Stand-Out Projects
+          </button>
+          <button type="button" data-proj-cat="fintech" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            FinTech &amp; High Concurrency
+          </button>
+          <button type="button" data-proj-cat="infra" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            Distributed Infra &amp; DevTools
+          </button>
+          <button type="button" data-proj-cat="ai-fullstack" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition">
+            AI Backend &amp; Visual Systems
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: OFF-CAMPUS INTERNSHIP PLAYBOOK ==================== -->
+    <section id="view-internship" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Daily Time-Split Calculator & 6-Month Timeline -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">Daily Study Time-Split Planner</h2>
+              <span id="hours-readout" class="font-mono text-sm font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/30">4.0 hrs / day</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              Drag the slider to set your realistic daily coding hours. Never pause DSA while learning development—run them in parallel!
+            </p>
+            <div>
+              <input
+                type="range"
+                id="daily-hours-slider"
+                min="2"
+                max="8"
+                step="0.5"
+                value="4"
+                class="w-full accent-indigo-500 cursor-pointer"
+              />
+              <div class="flex justify-between text-[11px] text-slate-500 font-mono mt-1">
+                <span>2h/day (14h/wk)</span>
+                <span>4h/day (28h/wk)</span>
+                <span>6h/day (42h/wk)</span>
+                <span>8h/day (56h/wk)</span>
+              </div>
+            </div>
+
+            <div id="time-allocation-cards" class="space-y-2.5 pt-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Off-Campus Where to Apply Directory -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-white">High-Conversion Off-Campus Channels</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="font-semibold text-emerald-400">1. Startup Portals (Highest Reply Rate)</div>
+                <p class="text-slate-300 mt-1">Apply on <strong>Wellfound (AngelList)</strong>, <strong>Y Combinator Work at a Startup</strong>, <strong>Cuvette</strong>, and <strong>Internshala</strong>. Startups value working Spring Boot + React repos over college tier.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="font-semibold text-indigo-400">2. Direct Cold Outreach to Engineers &amp; CTOs</div>
+                <p class="text-slate-300 mt-1">Don't just click "Easy Apply" on LinkedIn. Send a 5-line message with a live demo link + GitHub architecture diagram to Backend Leads, Engineering Managers, or Founders at 10–200 person companies.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="font-semibold text-amber-400">3. Corporate Hiring Challenges &amp; Hackathons</div>
+                <p class="text-slate-300 mt-1">Track <strong>Unstop</strong>, <strong>HackerEarth</strong>, <strong>Flipkart GRiD</strong>, <strong>Amazon WOW / HackOn</strong>, and <strong>JP Morgan Code for Good</strong> where Java + DSA + Backend projects directly unlock interview rounds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Cold-Email / Referral DM Generator & Readiness Checklist -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-white">Cold Email &amp; LinkedIn Referral Template Generator</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Customize below and copy a concise, proof-of-work outreach message to send to recruiters or backend engineers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label for="dm-name" class="block text-slate-400 mb-1">Your Name</label>
+                <input id="dm-name" type="text" value="Alex" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="dm-recipient" class="block text-slate-400 mb-1">Recipient Name / Role</label>
+                <input id="dm-recipient" type="text" value="Rohan" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="dm-company" class="block text-slate-400 mb-1">Target Company</label>
+                <input id="dm-company" type="text" value="Razorpay" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="dm-project" class="block text-slate-400 mb-1">Highlight Project</label>
+                <select id="dm-project" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500">
+                  <option value="LedgerCore, a Double-Entry FinTech Wallet & P2P Transfer Engine in Java, Spring Boot, and PostgreSQL with idempotent checkout keys and pessimistic locking">LedgerCore: Double-Entry FinTech Engine (Spring Boot)</option>
+                  <option value="SentinelGate, a Distributed API Rate-Limiter & Webhook Delivery Engine using Spring Boot, Redis Lua scripts, and Dead-Letter Queues">SentinelGate: Rate-Limiter & Webhook Engine (Spring Boot + Redis)</option>
+                  <option value="FlashForge, a High-Concurrency Event Ticketing Engine in Spring Boot & Redis verified against 100-thread race conditions">FlashForge: 100-Thread Flash-Sale Ticketing Engine</option>
+                  <option value="CodeJudge, an Asynchronous Docker-Sandboxed Online Code Execution Engine using Spring Boot, Redis Queues, and Server-Sent Events">CodeJudge: Distributed Online Code Judge (Spring Boot + Docker)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 relative">
+              <pre id="dm-preview-box" class="text-xs text-slate-200 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+              <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">Tip: Attach your GitHub link &amp; 1-page ATS resume PDF.</span>
+                <button type="button" id="copy-dm-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                  Copy Outreach Message
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Off-Campus Readiness Checklist -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-white">Pre-Application Readiness Gates</h3>
+            <p class="text-xs text-slate-400">Check off these 6 non-negotiable milestones before firing off 50+ off-campus applications:</p>
+            <div id="readiness-gates-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: HOW THIS APP WORKS (STEP-BY-STEP JS WALKTHROUGH) ==================== -->
+    <section id="view-walkthrough" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 border border-purple-500/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Learn JavaScript By Building</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5">How This Interactive Roadmap App Works Under the Hood</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
+              Since you already know <strong>HTML &amp; CSS</strong> and are starting <strong>JavaScript</strong> right now, this website itself is your first working full-featured web app! Click through the 4 beginner steps below to see how each part works—and what we can build next.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step Selector Pills -->
+        <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-800" id="walkthrough-step-tabs">
+          <button type="button" data-step="1" class="step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white transition">
+            Step 1: HTML Skeleton &amp; Containers
+          </button>
+          <button type="button" data-step="2" class="step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Step 2: JavaScript Objects &amp; Arrays (State)
+          </button>
+          <button type="button" data-step="3" class="step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Step 3: DOM Rendering &amp; Event Listeners
+          </button>
+          <button type="button" data-step="4" class="step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Step 4: LocalStorage &amp; Next Feature to Add
+          </button>
+        </div>
+      </div>
+
+      <!-- Step Detail Content -->
+      <div id="walkthrough-step-content" class="glass-card rounded-2xl p-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. ROADMAP DATA MODEL (Pre-calibrated to User's Current Progress)
+    // =========================================================================
+    const INITIAL_ROADMAP = [
+      // -------------------- TRACK 1: DSA IN JAVA --------------------
+      {
+        id: "dsa-arrays-bsearch",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "1. Arrays, Two Pointers & Binary Search (Completed Baseline)",
+        badge: "Completed Baseline",
+        estHours: 28,
+        priority: "Must-Have for OAs",
+        whyItMatters: "Arrays and Binary Search make up ~35% of Online Assessment (OA) coding questions for internships. Since you finished these, keep revising Search-on-Answer patterns!",
+        subtopics: [
+          { id: "dsa-arr-1", title: "1D & 2D Array Traversal, Prefix Sum & Carry Forward", difficulty: "Easy", done: true, concepts: "Time/Space Complexity O(N), Prefix Sums, Equilibrium Index", practice: "Product of Array Except Self, Range Sum Query" },
+          { id: "dsa-arr-2", title: "Two Pointers & Sliding Window (Fixed + Variable Size)", difficulty: "Medium", done: true, concepts: "Opposite directional pointers, shrinking/expanding window", practice: "3Sum, Container With Most Water, Longest Substring Without Repeating Characters" },
+          { id: "dsa-arr-3", title: "Kadane's Algorithm, Dutch National Flag & Moore's Voting", difficulty: "Medium", done: true, concepts: "Maximum subarray sum in O(N), 3-way partitioning", practice: "Maximum Subarray, Sort Colors, Majority Element I & II" },
+          { id: "dsa-bs-1", title: "Classic Binary Search on 1D & Rotated Sorted Arrays", difficulty: "Easy", done: true, concepts: "Mid overflow prevention, lower_bound / upper_bound, pivot detection", practice: "Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array" },
+          { id: "dsa-bs-2", title: "Binary Search on Answer (Monotonic Search Space)", difficulty: "Medium", done: true, concepts: "Predicate function check(mid), min-of-max / max-of-min", practice: "Koko Eating Bananas, Allocate Minimum Pages, Aggressive Cows" }
+        ]
+      },
+      {
+        id: "dsa-recursion-backtracking",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "2. Recursion & Backtracking (Your Current Focus)",
+        badge: "In Progress Now",
+        estHours: 22,
+        priority: "Critical Foundation for Trees & DP",
+        whyItMatters: "Recursion is the backbone of Trees, Graphs, and Dynamic Programming. Master how the Java Call Stack pushes and pops stack frames and how to draw recursion trees.",
+        subtopics: [
+          { id: "dsa-rec-1", title: "Call Stack Mechanics, Base Cases & Recurrence Relations", difficulty: "Easy", done: false, concepts: "Stack frame memory, head vs tail recursion, tree diagramming", practice: "Pow(x, n) in O(log n), Reverse a Stack using Recursion" },
+          { id: "dsa-rec-2", title: "Include / Exclude Pattern (Subsequences & Subsets)", difficulty: "Medium", done: false, concepts: "Pick / Don't Pick decision tree, generating 2^N states", practice: "Subsets I & II, Combination Sum I & II, Generate Parentheses" },
+          { id: "dsa-rec-3", title: "Permutations & String Recursion", difficulty: "Medium", done: false, concepts: "Swapping in-place vs visited boolean array", practice: "Permutations, Letter Combinations of a Phone Number, Palindrome Partitioning" },
+          { id: "dsa-rec-4", title: "Grid & Constraint Backtracking (Choose -> Explore -> Unchoose)", difficulty: "Hard", done: false, concepts: "State rollback after recursive call, pruning invalid branches", practice: "N-Queens, Word Search, Rat in a Maze, Sudoku Solver" }
+        ]
+      },
+      {
+        id: "dsa-hashing-strings",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "3. Strings, Hashing & Bit Manipulation",
+        badge: "Up Next in DSA",
+        estHours: 16,
+        priority: "High Frequency in Interviews",
+        whyItMatters: "HashMap and HashSet turn O(N^2) brute-force solutions into O(N) optimal solutions. Interviewers also love asking how Java's HashMap handles collisions internally.",
+        subtopics: [
+          { id: "dsa-hash-1", title: "Java String, StringBuilder & Immutability Internals", difficulty: "Easy", done: false, concepts: "String Pool in Heap, O(1) vs O(N) concatenation, char frequency arrays", practice: "Valid Anagram, Longest Palindromic Substring, Group Anagrams" },
+          { id: "dsa-hash-2", title: "HashMap & HashSet Patterns (Prefix Sum + Map)", difficulty: "Medium", done: false, concepts: "hashCode() & equals() contract, Subarray sum equals K pattern", practice: "Two Sum, Subarray Sum Equals K, Longest Consecutive Sequence" },
+          { id: "dsa-hash-3", title: "Custom Object Keys & Internal Working of Java HashMap", difficulty: "Medium", done: false, concepts: "Buckets, Linked List to Red-Black Tree threshold (TREEIFY_THRESHOLD = 8), Load Factor 0.75", practice: "Design HashMap from scratch in Java" }
+        ]
+      },
+      {
+        id: "dsa-linkedlist-stack-queue",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "4. Linked Lists, Stacks, Queues & Monotonic Structures",
+        badge: "Core DSA",
+        estHours: 24,
+        priority: "Must-Have for OAs & LLD",
+        whyItMatters: "Pointer manipulation in Linked Lists and Monotonic Stacks are top technical interview favorites—and LRU Cache (Doubly Linked List + HashMap) is asked in both DSA and Backend rounds!",
+        subtopics: [
+          { id: "dsa-ll-1", title: "Singly & Doubly Linked Lists, Fast & Slow Pointers", difficulty: "Easy", done: false, concepts: "Floyd's Cycle Detection, Dummy head node technique, in-place reversal", practice: "Reverse Linked List, Linked List Cycle II, Middle of the Linked List" },
+          { id: "dsa-ll-2", title: "Merge, Reorder & LRU Cache Implementation", difficulty: "Hard", done: false, concepts: "Doubly Linked List + HashMap O(1) get/put", practice: "Merge Two Sorted Lists, Reorder List, LRU Cache (LeetCode 146)" },
+          { id: "dsa-sq-1", title: "Stack & Queue Implementations (ArrayDeque in Java)", difficulty: "Easy", done: false, concepts: "Why ArrayDeque beats legacy Stack class, balanced parentheses", practice: "Valid Parentheses, Min Stack, Implement Queue using Stacks" },
+          { id: "dsa-sq-2", title: "Monotonic Stack & Sliding Window Maximum (Deque)", difficulty: "Medium", done: false, concepts: "Next Greater Element in O(N), maintaining decreasing deque", practice: "Next Greater Element, Daily Temperatures, Largest Rectangle in Histogram" }
+        ]
+      },
+      {
+        id: "dsa-trees-heaps",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "5. Binary Trees, BSTs & PriorityQueues (Heaps)",
+        badge: "Core DSA",
+        estHours: 30,
+        priority: "High Frequency in OAs",
+        whyItMatters: "Once you finish Recursion, Trees will click naturally! Tree traversals (DFS/BFS) and PriorityQueue (Top-K elements) appear in almost every product company OA.",
+        subtopics: [
+          { id: "dsa-tr-1", title: "DFS Traversals (Preorder, Inorder, Postorder) & BFS Level Order", difficulty: "Easy", done: false, concepts: "Recursive DFS vs Queue-based BFS, Zigzag traversal", practice: "Binary Tree Level Order Traversal, Maximum Depth, Right Side View" },
+          { id: "dsa-tr-2", title: "Height, Diameter, LCA & Path Sum Problems", difficulty: "Medium", done: false, concepts: "Bottom-up recursion returning height/info in O(N)", practice: "Diameter of Binary Tree, Lowest Common Ancestor (LCA), Maximum Path Sum" },
+          { id: "dsa-tr-3", title: "Binary Search Trees (Validate, Kth Smallest, BST Iterator)", difficulty: "Medium", done: false, concepts: "Inorder sorted property, pruning search space in O(H)", practice: "Validate BST, Kth Smallest Element in a BST, Construct BST from Preorder" },
+          { id: "dsa-hp-1", title: "Heaps & Java PriorityQueue (Top-K & Two-Heap Pattern)", difficulty: "Medium", done: false, concepts: "Min-Heap vs Max-Heap, custom Comparator, O(N log K) selection", practice: "Kth Largest Element, Merge K Sorted Lists, Find Median from Data Stream" }
+        ]
+      },
+      {
+        id: "dsa-graphs-dp",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "6. Graphs, Greedy & Dynamic Programming (OA Finisher)",
+        badge: "Advanced DSA",
+        estHours: 40,
+        priority: "Top Product Company Differentiator",
+        whyItMatters: "Graphs (BFS/DFS, Dijkstra, Topological Sort) and DP (Memoization -> Tabulation) directly convert your Recursion skills into solving hard OA problems.",
+        subtopics: [
+          { id: "dsa-gr-1", title: "Graph Representations (Adjacency List), BFS & DFS Connected Components", difficulty: "Medium", done: false, concepts: "Visited array, multi-source BFS, grid graphs", practice: "Number of Islands, Rotting Oranges, Clone Graph" },
+          { id: "dsa-gr-2", title: "Cycle Detection & Topological Sort (Kahn's Algorithm)", difficulty: "Medium", done: false, concepts: "Indegree array, Directed Acyclic Graph (DAG) dependency resolution", practice: "Course Schedule I & II, Detect Cycle in Directed Graph" },
+          { id: "dsa-gr-3", title: "Shortest Paths (Dijkstra's Algorithm) & Disjoint Set (Union-Find)", difficulty: "Hard", done: false, concepts: "PriorityQueue relaxation, Path Compression & Union by Rank", practice: "Network Delay Time, Cheapest Flights Within K Stops" },
+          { id: "dsa-dp-1", title: "1D & 2D Dynamic Programming (Memoization to Tabulation)", difficulty: "Medium", done: false, concepts: "Overlapping subproblems, state transition equations, space optimization", practice: "Climbing Stairs, House Robber, Coin Change, Longest Common Subsequence, 0/1 Knapsack" }
+        ]
+      },
+
+      // -------------------- TRACK 2: FRONTEND (HTML/CSS/JS/REACT) --------------------
+      {
+        id: "fe-html-css",
+        phase: "Phase 2: Frontend Engineering (HTML/CSS -> JS -> React)",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "7. HTML5, CSS3 & Responsive Layouts (Completed Baseline)",
+        badge: "Completed Baseline",
+        estHours: 14,
+        priority: "Completed",
+        whyItMatters: "You already know HTML & CSS! That gives you everything you need to structure semantic pages and style layouts while you focus on JavaScript and Backend.",
+        subtopics: [
+          { id: "fe-hc-1", title: "Semantic HTML5 Tags, Forms, Inputs & Accessibility Attributes", difficulty: "Easy", done: true, concepts: "header, main, section, form validation, aria-label", practice: "Structured multi-section portfolio & form layout" },
+          { id: "fe-hc-2", title: "CSS Box Model, Flexbox, CSS Grid & Media Queries", difficulty: "Easy", done: true, concepts: "Mobile-first responsive breakpoints, flex-wrap, grid-template-columns", practice: "Responsive dashboard shell & card grid" },
+          { id: "fe-hc-3", title: "Tailwind CSS Utility Workflow (Fast Styling for Backend Devs)", difficulty: "Easy", done: false, concepts: "Utility classes, dark mode, responsive prefixes (sm:, md:, lg:)", practice: "Style your full-stack frontend dashboards 5x faster without huge CSS files" }
+        ]
+      },
+      {
+        id: "fe-javascript-core",
+        phase: "Phase 2: Frontend Engineering (HTML/CSS -> JS -> React)",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "8. Modern JavaScript (ES6+), DOM & Async Fetch API (Starting Now)",
+        badge: "In Progress Now",
+        estHours: 24,
+        priority: "Essential Full-Stack Bridge",
+        whyItMatters: "JavaScript connects your HTML/CSS UI to your Java Backend APIs. Focus heavily on ES6 array methods (map, filter, reduce), DOM events, and async/await with fetch().",
+        subtopics: [
+          { id: "fe-js-1", title: "Variables (let/const), Arrow Functions, Closures & Scope", difficulty: "Easy", done: false, concepts: "Block scope, hoisting, lexical environment, callbacks", practice: "Write modular helper functions & counter closures" },
+          { id: "fe-js-2", title: "Objects, Arrays & Functional Methods (map, filter, reduce, destructuring)", difficulty: "Easy", done: false, concepts: "Immutability, spread/rest operators, template literals, JSON.parse/stringify", practice: "Filter and sort this roadmap's topic array in memory" },
+          { id: "fe-js-3", title: "DOM Manipulation, Event Listeners & Event Delegation", difficulty: "Medium", done: false, concepts: "querySelector, createElement, classList, bubbling & delegation", practice: "Build an interactive task/DSA tracker with LocalStorage persistence" },
+          { id: "fe-js-4", title: "Event Loop, Promises, Async/Await & Fetch REST API Calls", difficulty: "Medium", done: false, concepts: "Call stack vs Microtask queue, fetch(url), HTTP headers, try/catch error states", practice: "Fetch live GitHub user repos and render interactive profile cards" }
+        ]
+      },
+      {
+        id: "fe-react-essentials",
+        phase: "Phase 2: Frontend Engineering (HTML/CSS -> JS -> React)",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "9. React Essentials for Backend-Focused Full-Stack Devs",
+        badge: "Full-Stack UI Layer",
+        estHours: 26,
+        priority: "High Demand in Full-Stack Roles",
+        whyItMatters: "As a backend-focused full-stack developer, you don't need complex CSS animations—you need clean React components that consume your Spring Boot REST APIs, handle JWT auth tokens, and display data tables/forms.",
+        subtopics: [
+          { id: "fe-rc-1", title: "Components, JSX, Props & Conditional Rendering", difficulty: "Easy", done: false, concepts: "Reusable UI components, rendering lists with unique keys", practice: "Break a static HTML dashboard into modular React components" },
+          { id: "fe-rc-2", title: "Core Hooks: useState, useEffect & Custom Hooks", difficulty: "Medium", done: false, concepts: "State updates, dependency arrays, data fetching lifecycle, controlled forms", practice: "Build a searchable, paginated data table fetching from a REST API" },
+          { id: "fe-rc-3", title: "Client Routing (React Router), Auth Context & Protected Routes", difficulty: "Medium", done: false, concepts: "Storing JWT in memory/httpOnly cookies, Axios interceptors, role-based UI views", practice: "Connect React Login/Signup pages to your Spring Boot JWT backend" }
+        ]
+      },
+
+      // -------------------- TRACK 3: JAVA & SPRING BOOT BACKEND --------------------
+      {
+        id: "be-core-java-advanced",
+        phase: "Phase 3: Backend Engineering Mastery (Java & Spring Boot)",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "10. Advanced Core Java for Backend (OOP, Collections, Streams & Concurrency)",
+        badge: "Core Backend Pillar",
+        estHours: 24,
+        priority: "Mandatory for Java Interviews",
+        whyItMatters: "Before jumping into Spring Boot, solidify OOP principles, Java Collections Framework, Java 8+ Streams/Lambdas, and Multithreading. Every Java backend interview tests these deeply.",
+        subtopics: [
+          { id: "be-jv-1", title: "Java Basics (Syntax, Loops, Methods, Arrays) (Completed Baseline)", difficulty: "Easy", done: true, concepts: "Primitive types, control flow, methods, basic classes", practice: "Completed!" },
+          { id: "be-jv-2", title: "4 Pillars of OOP, Interfaces vs Abstract Classes, Records & Immutability", difficulty: "Easy", done: false, concepts: "Polymorphism, Encapsulation, Composition over Inheritance, Java 17+ Records", practice: "Model a payment gateway with PaymentProcessor interface & UPI/Card implementations" },
+          { id: "be-jv-3", title: "Java Collections Framework, Generics & Comparable vs Comparator", difficulty: "Medium", done: false, concepts: "List, Set, Map, Queue interfaces, fail-fast iterators, type safety", practice: "Custom sorting of Employee/Order objects using Comparator.comparing()" },
+          { id: "be-jv-4", title: "Functional Interfaces, Lambdas, Stream API & Optional<T>", difficulty: "Medium", done: false, concepts: "Predicate, Function, Consumer, .stream().filter().map().collect(Collectors.groupingBy())", practice: "Rewrite 10 nested loop data-aggregation queries using Java Streams" },
+          { id: "be-jv-5", title: "Exception Handling, JVM Memory (Heap vs Stack) & Multithreading Basics", difficulty: "Medium", done: false, concepts: "Checked vs Unchecked exceptions, try-with-resources, Thread, Runnable, ExecutorService, CompletableFuture", practice: "Run parallel API aggregation tasks using ExecutorService" }
+        ]
+      },
+      {
+        id: "be-spring-boot-rest",
+        phase: "Phase 3: Backend Engineering Mastery (Java & Spring Boot)",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "11. HTTP, Maven & Spring Boot REST API Architecture",
+        badge: "Core Backend Pillar",
+        estHours: 28,
+        priority: "Your #1 Internship Skill",
+        whyItMatters: "Spring Boot powers the vast majority of enterprise and startup Java backends. Learn how IoC/Dependency Injection works and how to build clean Controller -> Service -> Repository REST APIs.",
+        subtopics: [
+          { id: "be-sb-1", title: "HTTP/HTTPS Protocol, Methods, Status Codes, Headers & JSON", difficulty: "Easy", done: false, concepts: "GET/POST/PUT/PATCH/DELETE idempotency, 200/201/400/401/403/404/429/500, CORS", practice: "Inspect network requests in Chrome DevTools & Postman" },
+          { id: "be-sb-2", title: "Maven Build Lifecycle, Inversion of Control (IoC) & Dependency Injection", difficulty: "Easy", done: false, concepts: "pom.xml, ApplicationContext, @Component, @Service, @Bean, Constructor Injection", practice: "Create a Spring Boot project via start.spring.io with Constructor DI" },
+          { id: "be-sb-3", title: "REST Controllers, DTO Pattern & Jakarta Bean Validation", difficulty: "Medium", done: false, concepts: "@RestController, @RequestMapping, @Valid, @NotBlank, separating Entity from Request/Response DTOs", practice: "Build full CRUD REST endpoints with strict input validation" },
+          { id: "be-sb-4", title: "Global Exception Handling (@ControllerAdvice) & Standard Error Responses", difficulty: "Medium", done: false, concepts: "@ExceptionHandler, ProblemDetail / custom ApiError payload, SLF4J logging", practice: "Return clean, structured 400/404 JSON error responses across all endpoints" }
+        ]
+      },
+      {
+        id: "be-jpa-hibernate",
+        phase: "Phase 3: Backend Engineering Mastery (Java & Spring Boot)",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "12. Spring Data JPA, Hibernate ORM & Transaction Management",
+        badge: "Core Backend Pillar",
+        estHours: 26,
+        priority: "High Interview Depth",
+        whyItMatters: "Knowing how to map Java classes to SQL tables—and avoiding performance traps like the N+1 Query Problem—immediately separates strong backend interns from beginners.",
+        subtopics: [
+          { id: "be-jpa-1", title: "JPA Entities, Primary Keys & Relationships (@OneToMany, @ManyToOne, @ManyToMany)", difficulty: "Medium", done: false, concepts: "Entity lifecycle, @JoinColumn, CascadeType, FetchType.LAZY vs EAGER", practice: "Model Users, Projects, Tasks, and Comments in Spring Data JPA" },
+          { id: "be-jpa-2", title: "JpaRepository, Custom @Query (JPQL & Native SQL), Pagination & Sorting", difficulty: "Medium", done: false, concepts: "Pageable, Page<T>, PageRequest.of(page, size, Sort)", practice: "Add cursor & page-based pagination + dynamic filtering to an API" },
+          { id: "be-jpa-3", title: "Persistence Context, N+1 Query Problem & @Transactional", difficulty: "Hard", done: false, concepts: "First-level cache, Dirty Checking, solving N+1 with JOIN FETCH / @EntityGraph, rollback rules", practice: "Profile SQL queries in logs and optimize an N+1 endpoint into 1 query" }
+        ]
+      },
+      {
+        id: "be-security-testing",
+        phase: "Phase 3: Backend Engineering Mastery (Java & Spring Boot)",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "13. Spring Security 6 (JWT, OAuth2, RBAC) & Unit Testing (JUnit 5 + Mockito)",
+        badge: "Production Readiness",
+        estHours: 24,
+        priority: "Huge Resume Booster",
+        whyItMatters: "Every real application needs secure authentication and automated tests. Adding JWT auth + Role-Based Access Control (USER vs ADMIN) and JUnit 5 tests makes your GitHub repos look production-grade.",
+        subtopics: [
+          { id: "be-sec-1", title: "Password Hashing (BCrypt), SecurityFilterChain & Stateless Sessions", difficulty: "Medium", done: false, concepts: "AuthenticationManager, UserDetailsService, OncePerRequestFilter", practice: "Implement /api/auth/register and /api/auth/login with BCrypt" },
+          { id: "be-sec-2", title: "JWT Access/Refresh Tokens & Role-Based Access Control (@PreAuthorize)", difficulty: "Hard", done: false, concepts: "Signing & verifying JWT claims, Role hierarchy (ADMIN, MANAGER, USER)", practice: "Protect admin-only API routes and handle token expiration cleanly" },
+          { id: "be-sec-3", title: "Unit & Integration Testing with JUnit 5, Mockito & MockMvc", difficulty: "Medium", done: false, concepts: "@ExtendWith(MockitoExtension.class), @Mock, @InjectMocks, when().thenReturn(), assertEquals", practice: "Write 10+ unit tests for your Service layer and MockMvc tests for Controllers" },
+          { id: "be-sec-4", title: "OpenAPI / Swagger UI Documentation (springdoc-openapi)", difficulty: "Easy", done: false, concepts: "Auto-generated interactive API docs so recruiters can test your backend in 1 click", practice: "Add Swagger UI with Bearer JWT support to your Spring Boot project" }
+        ]
+      },
+
+      // -------------------- TRACK 4: DATABASES, DOCKER & SYSTEM DESIGN --------------------
+      {
+        id: "db-sql-postgresql",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "14. Relational Databases (PostgreSQL / MySQL), Indexing & ACID",
+        badge: "Backend Core",
+        estHours: 22,
+        priority: "Asked in 90% of Backend Interviews",
+        whyItMatters: "Backend interviews heavily test SQL queries (JOINs, GROUP BY, Window Functions), B-Tree Indexing, Normalization (1NF-3NF), and ACID Transaction Isolation Levels.",
+        subtopics: [
+          { id: "db-sql-1", title: "Complex SQL Queries: JOINs, Aggregations, HAVING, Subqueries & CTEs", difficulty: "Easy", done: false, concepts: "INNER vs LEFT JOIN, GROUP BY execution order, Window Functions (ROW_NUMBER, RANK, DENSE_RANK)", practice: "Solve 30 SQL problems (Top N per department, retention queries)" },
+          { id: "db-sql-2", title: "Schema Design, Normalization (1NF, 2NF, 3NF) & Foreign Key Constraints", difficulty: "Medium", done: false, concepts: "Eliminating data redundancy, composite keys, junction tables", practice: "Design ER diagram for an E-Commerce & Event Ticketing system" },
+          { id: "db-sql-3", title: "B-Tree Indexing, EXPLAIN ANALYZE & Query Optimization", difficulty: "Medium", done: false, concepts: "Clustered vs Non-clustered index, composite index column order, full table scan vs index scan", practice: "Run EXPLAIN ANALYZE in PostgreSQL before and after adding a composite index" },
+          { id: "db-sql-4", title: "ACID Properties, Isolation Levels & Database Locking", difficulty: "Hard", done: false, concepts: "Dirty Read, Non-Repeatable Read, Phantom Read, Read Committed vs Serializable, Optimistic (@Version) vs Pessimistic Locking", practice: "Prevent race conditions when 2 users book the last ticket simultaneously" }
+        ]
+      },
+      {
+        id: "db-redis-docker",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "15. Redis Caching, Git Workflow, Docker & Cloud Deployment",
+        badge: "Modern Backend Stack",
+        estHours: 20,
+        priority: "Standout Portfolio Multiplier",
+        whyItMatters: "A GitHub repo that starts with `docker compose up` (spinning up Spring Boot + PostgreSQL + Redis) and has a live deployed URL gets 5x more interview callbacks than code that only runs locally.",
+        subtopics: [
+          { id: "db-rd-1", title: "Redis Caching (Cache-Aside Pattern, TTL) & Rate Limiting", difficulty: "Medium", done: false, concepts: "In-memory key-value store, cache hit/miss, cache invalidation, Token Bucket rate limiting", practice: "Cache hot URL lookups in Redis and limit anonymous users to 20 req/min" },
+          { id: "db-rd-2", title: "Git Branching, Pull Requests, Conventional Commits & Clean READMEs", difficulty: "Easy", done: false, concepts: "git branch, rebase/merge, .gitignore, writing architecture diagrams in README.md", practice: "Add system architecture diagram & API table to every GitHub repo" },
+          { id: "db-rd-3", title: "Dockerfiles, Multi-Stage Java Builds & Docker Compose", difficulty: "Medium", done: false, concepts: "Containerizing Spring Boot JAR + PostgreSQL + Redis in docker-compose.yml", practice: "Write a docker-compose.yml that boots your full stack in one command" },
+          { id: "db-rd-4", title: "CI/CD (GitHub Actions) & Cloud Hosting (Render / Railway / AWS EC2)", difficulty: "Medium", done: false, concepts: "Automated build & test workflow on push, environment variables, deploying live URLs", practice: "Deploy your Full-Stack app with a public live URL for your resume" }
+        ]
+      },
+      {
+        id: "sys-lld-hld",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "16. Low-Level Design (SOLID, Design Patterns) & System Design Fundamentals",
+        badge: "Interview Finisher",
+        estHours: 22,
+        priority: "Crucial for Machine Coding & Final Rounds",
+        whyItMatters: "Many off-campus backend internships include a Machine Coding / Low-Level Design (LLD) round (e.g., Design Parking Lot, Splitwise) and basic High-Level System Design questions.",
+        subtopics: [
+          { id: "sys-1", title: "SOLID Principles, DRY, KISS & Clean Code in Java", difficulty: "Medium", done: false, concepts: "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion", practice: "Refactor a monolithic class into clean SOLID interfaces" },
+          { id: "sys-2", title: "Core Design Patterns (Singleton, Factory, Builder, Strategy, Observer)", difficulty: "Medium", done: false, concepts: "Thread-safe Singleton, Builder (@Builder in Lombok), Strategy pattern for payment/discount rules", practice: "Implement Parking Lot or Splitwise LLD in modular Java" },
+          { id: "sys-3", title: "HLD Fundamentals: Load Balancers, Horizontal Scaling, CDNs & Message Queues", difficulty: "Medium", done: false, concepts: "Stateless servers, Consistent Hashing, Async processing with Kafka/RabbitMQ, Read Replicas", practice: "Be ready to explain the end-to-end architecture of your portfolio projects" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. PORTFOLIO PROJECTS DATA MODEL (6 Elite Stand-Out Projects)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: "proj-1",
+        category: "ai-fullstack",
+        tier: "Project 1 • Build Now With HTML/CSS/JS (Weeks 2–3)",
+        difficultyBadge: "Stand-Out JS + DSA Visualizer",
+        title: "AlgoScope — Interactive Recursion Call-Stack & Backtracking Visualizer",
+        replaceNote: "Replaces generic To-Do Lists & Calculators",
+        stack: ["JavaScript (ES6+)", "HTML5 Canvas / SVG", "Async Generators (yield)", "Tailwind CSS", "LocalStorage"],
+        whyRecruitersCare: "Instead of building a forgettable To-Do app while learning JS, you build an interactive algorithm execution engine that visually animates your exact DSA topics: Recursion Call-Stack frames pushing/popping, N-Queens backtracking branch pruning, and Binary Search range shrinking.",
+        architectureFlow: "User Code / Input -> JS Generator Function (`function* solveNQueens()`) -> Yields State Snapshot per Frame -> RequestAnimationFrame / Step Scrubber -> Renders Live Call-Stack Tree + Memory Frame Inspector",
+        schema: "In-Memory & LocalStorage State: `executionFrames[] { frameId, fnName, args, localVars, activeLine, callDepth }`, `savedPresets[] { algorithm, inputMatrix, speedMs }`",
+        interviewDefense: "Q: How did you pause and step backward through a recursive function in JavaScript? A: I used ES6 Generator Functions (`function*` and `yield`) to emit an immutable snapshot of the call stack and board state at each recursive call and backtrack step, storing snapshots in an array so the user can scrub forward or backward in O(1) time.",
+        milestones: [
+          { id: "p1-m1", text: "Implement a JavaScript Generator (`function*`) that yields call-stack snapshots for Recursion, Subsets & N-Queens" },
+          { id: "p1-m2", text: "Build Play, Pause, Step-Forward, Step-Back, and Speed Slider controls using DOM Event Listeners" },
+          { id: "p1-m3", text: "Render a live visual Call-Stack Frame tower + recursion tree showing active vs pruned branches" },
+          { id: "p1-m4", text: "Add an execution benchmark panel comparing Brute-Force vs Binary Search / Memoized runtimes" }
+        ],
+        resumeBullet: "Engineered an interactive algorithm and recursion call-stack visualizer in Vanilla JavaScript (ES6+) using Generator functions (`yield`) for deterministic time-travel debugging, step-by-step N-Queens backtracking pruning, and real-time complexity benchmarking."
+      },
+      {
+        id: "proj-2",
+        category: "infra",
+        tier: "Project 2 • Core Backend Infrastructure (Month 2)",
+        difficultyBadge: "Production Infrastructure",
+        title: "SentinelGate — Distributed API Rate-Limiter & Webhook Delivery Engine",
+        replaceNote: "Replaces basic CRUD APIs & plain URL Shorteners",
+        stack: ["Java 17", "Spring Boot 3", "Redis (Atomic Lua Scripts)", "PostgreSQL", "Spring Scheduler", "Docker Compose"],
+        whyRecruitersCare: "Every payment and SaaS company (Razorpay, Stripe, GitHub, Twilio) relies on rate limiters and reliable webhook delivery. Building atomic Redis Lua Token-Bucket rate limiting + exponential backoff webhook retries with a Dead-Letter Queue (DLQ) proves you think like a production backend engineer.",
+        architectureFlow: "Incoming HTTP Request -> Spring `OncePerRequestFilter` -> Redis Atomic Lua Token-Bucket Check (<2ms) -> Event Publisher -> Async Webhook Dispatcher -> HMAC-SHA256 Sign -> Retry Queue (1m, 5m, 30m) -> Dead-Letter Queue (DLQ)",
+        schema: "PostgreSQL: `webhook_endpoints (id, tenant_id, target_url, secret_key, is_active)` • `webhook_deliveries (id, event_id, status: PENDING|DELIVERED|FAILED_DLQ, attempt_count, next_retry_at, response_code)` • Redis: `rl:bucket:{apiKey}`",
+        interviewDefense: "Q: Why use a Redis Lua script for rate limiting instead of `GET` then `DECR` in Java? A: Separate `GET` and `DECR` calls create a race condition under concurrent traffic where multiple threads read the same remaining quota. A Redis Lua script executes atomically on the single-threaded Redis event loop, guaranteeing zero race conditions.",
+        milestones: [
+          { id: "p2-m1", text: "Write an atomic Redis Lua script for Token-Bucket & Sliding-Window rate limiting inside a Spring Boot Filter" },
+          { id: "p2-m2", text: "Build the Webhook Dispatcher with `HMAC-SHA256` payload signing so receivers can verify authenticity" },
+          { id: "p2-m3", text: "Implement Exponential Backoff + Jitter retries (`2^attempt` sec) and move exhausted events to a Dead-Letter Queue (DLQ)" },
+          { id: "p2-m4", text: "Add a React/HTML live observability dashboard + `docker-compose.yml` spinning up Spring Boot, Postgres & Redis" }
+        ],
+        resumeBullet: "Built a distributed API rate-limiter and fault-tolerant webhook delivery engine in Java, Spring Boot, Redis, and PostgreSQL, utilizing atomic Redis Lua scripts for race-free token-bucket throttling and HMAC-signed exponential-backoff retries with a Dead-Letter Queue."
+      },
+      {
+        id: "proj-3",
+        category: "fintech",
+        tier: "Project 3 • FinTech Backend Flagship (Month 2–3)",
+        difficultyBadge: "FinTech Gold Standard",
+        title: "LedgerCore — Double-Entry FinTech Wallet, Idempotent P2P Transfer & Audit Engine",
+        replaceNote: "Replaces naive `balance = balance - amount` bank apps",
+        stack: ["Java 17", "Spring Boot 3", "Spring Data JPA", "PostgreSQL (SERIALIZABLE / Locking)", "Spring Security 6 (JWT)", "JUnit 5"],
+        whyRecruitersCare: "Real financial systems NEVER just overwrite a user's balance column—they use an immutable Double-Entry Ledger (every transfer writes a DEBIT row and a CREDIT row that sum to zero) plus Idempotency Keys so a flaky mobile network never charges a user twice. FinTech interviewers love this project.",
+        architectureFlow: "POST `/api/v1/transfers` (with `Idempotency-Key` header) -> JWT Auth Filter -> Idempotency Lock Check -> Acquire Ordered Pessimistic Row Locks (`SELECT ... FOR UPDATE` sorted by `account_id` to prevent deadlocks) -> Write Immutable DEBIT & CREDIT Ledger Entries -> Commit ACID Transaction",
+        schema: "PostgreSQL: `accounts (id, user_id, currency, cached_balance, version)` • `journal_entries (id, tx_reference, idempotency_key UNIQUE, created_at)` • `ledger_postings (id, journal_id, account_id, direction: DEBIT|CREDIT, amount_paise BIGINT CHECK > 0)`",
+        interviewDefense: "Q: How do you prevent a database deadlock when User A transfers money to User B at the exact same millisecond User B transfers to User A? A: I always acquire pessimistic row locks in deterministic ascending order of `account_id` (`Math.min(idA, idB)` first, then `Math.max(idA, idB)`), which mathematically eliminates circular wait conditions.",
+        milestones: [
+          { id: "p3-m1", text: "Model immutable Double-Entry `journal_entries` & `ledger_postings` in PostgreSQL using integer minor units (paise/cents, never floats!)" },
+          { id: "p3-m2", text: "Implement `Idempotency-Key` middleware that caches and returns the exact prior response on duplicate network retries" },
+          { id: "p3-m3", text: "Enforce deadlock-free P2P transfers using ordered `PESSIMISTIC_WRITE` locks and `@Transactional(isolation = READ_COMMITTED)`" },
+          { id: "p3-m4", text: "Build an automated nightly Reconciliation Job that verifies `SUM(credits) - SUM(debits) == cached_balance` across all accounts" }
+        ],
+        resumeBullet: "Architected an ACID-compliant double-entry FinTech ledger and P2P payment API in Java, Spring Boot, and PostgreSQL, preventing duplicate charges via Idempotency-Key middleware and eliminating deadlocks using deterministically ordered pessimistic row locking."
+      },
+      {
+        id: "proj-4",
+        category: "fintech",
+        tier: "Project 4 • High-Concurrency Full-Stack System (Month 3–4)",
+        difficultyBadge: "100-Thread Concurrency Proof",
+        title: "FlashForge — High-Concurrency Flash-Sale & Seat Reservation Engine",
+        replaceNote: "Replaces standard Movie/Event Booking CRUD apps",
+        stack: ["Java 17", "Spring Boot 3", "PostgreSQL (@Version Optimistic Locking)", "Redis Distributed Locks", "React + Tailwind", "JUnit Concurrency"],
+        whyRecruitersCare: "Anyone can build a movie booking form. Very few interns can prove with an automated 100-thread `CountDownLatch` test that when 100 users click 'Book Seat A1' at the exact same millisecond, 1 succeeds and 99 fail gracefully in <15ms with zero double-bookings.",
+        architectureFlow: "React Seat Map UI -> POST `/api/v1/reservations/hold` -> Redis `SET seat:{id} {userId} NX PX 600000` (10-min atomic hold) -> Checkout Webhook -> JPA `@Version` Optimistic Lock Update + Transactional Outbox Event -> Live Seat Status Broadcast",
+        schema: "PostgreSQL: `events`, `seats (id, event_id, seat_code, status: AVAILABLE|HELD|BOOKED, version INT)` • `outbox_events (id, aggregate_id, payload JSONB, processed BOOLEAN)` • Redis Hold Key: `hold:event:{eId}:seat:{sId}` (TTL 600s)",
+        interviewDefense: "Q: When do you choose Optimistic Locking (`@Version`) vs Pessimistic Locking (`SELECT FOR UPDATE`)? A: Optimistic locking avoids holding DB row locks during read-heavy browsing and detects conflicts at commit time via version numbers; for extreme flash-sale hot spots, fronting the DB with a Redis atomic `SET NX PX` hold absorbs 99% of duplicate traffic before it ever hits PostgreSQL.",
+        milestones: [
+          { id: "p4-m1", text: "Implement seat reservation with JPA `@Version` Optimistic Locking + Redis `SET NX PX` 10-minute atomic seat holds" },
+          { id: "p4-m2", text: "Build a scheduled hold-expiration sweeper + Transactional Outbox table for reliable ticket confirmation emails" },
+          { id: "p4-m3", text: "Create an interactive React seat-selection matrix that shows real-time AVAILABLE / HELD / BOOKED states" },
+          { id: "p4-m4", text: "Write a JUnit 5 `ExecutorService` + `CountDownLatch(100)` load test proving 0 double-bookings under 100 simultaneous threads" }
+        ],
+        resumeBullet: "Engineered a high-concurrency event seat reservation platform using Spring Boot, PostgreSQL, Redis, and React, combining Redis atomic TTL holds with JPA Optimistic Locking (`@Version`) to guarantee zero double-bookings across 100-thread concurrent stress tests."
+      },
+      {
+        id: "proj-5",
+        category: "infra",
+        tier: "Project 5 • Distributed Systems & Async Queues (Month 4)",
+        difficultyBadge: "Elite Systems Project",
+        title: "CodeJudge — Sandboxed Multi-Language Online Code Judge (LeetCode-Lite)",
+        replaceNote: "Shows mastery of Async Queues, Docker Sandboxing & SSE",
+        stack: ["Java 17", "Spring Boot 3", "Redis Queue / RabbitMQ", "Docker Engine API / ProcessBuilder", "Server-Sent Events (SSE)", "React"],
+        whyRecruitersCare: "An Online Code Judge immediately catches every software engineer's eye because every interviewer uses LeetCode/HackerRank! It proves you know why long-running tasks (compiling & running untrusted code) must be decoupled from HTTP threads using an Asynchronous Job Queue and streamed back via Server-Sent Events (SSE).",
+        architectureFlow: "React Code Editor -> POST `/api/submissions` (returns `202 Accepted` + `submissionId`) -> Push Job to Redis/RabbitMQ Queue -> Worker Pool Spawns Ephemeral Docker Sandbox (`--cpus=0.5 --memory=128m --network=none`) -> Runs Test Cases -> Streams Verdict (`AC`, `TLE`, `MLE`, `CE`) via SSE",
+        schema: "PostgreSQL: `problems (id, slug, time_limit_ms, memory_limit_kb)` • `test_cases (id, problem_id, input_text, expected_output, is_hidden)` • `submissions (id, user_id, language, source_code, status, exec_time_ms, memory_kb)`",
+        interviewDefense: "Q: Why return HTTP `202 Accepted` and use a message queue instead of executing the user's Java code directly inside the Controller thread? A: Compiling and running code takes 1–5 seconds; doing it synchronously would exhaust Tomcat's thread pool under 200 concurrent submissions. A queue decouples ingestion from execution and lets workers scale independently.",
+        milestones: [
+          { id: "p5-m1", text: "Design asynchronous submission ingestion returning HTTP `202 Accepted` and pushing jobs to a Redis/RabbitMQ worker queue" },
+          { id: "p5-m2", text: "Build an isolated execution worker enforcing strict timeouts (`Time Limit Exceeded`) and memory caps (`--memory=128m`)" },
+          { id: "p5-m3", text: "Stream live state transitions (`QUEUED -> COMPILING -> RUNNING TEST 4/10 -> ACCEPTED`) to React using Server-Sent Events (`SseEmitter`)" },
+          { id: "p5-m4", text: "Add leaderboard ranking in Redis (`ZADD` / `ZREVRANGE` Sorted Sets) for real-time contest scores" }
+        ],
+        resumeBullet: "Developed a distributed online code execution engine (LeetCode-Lite) using Java, Spring Boot, Redis Queues, Docker, and React, decoupling untrusted code compilation into resource-capped worker sandboxes and streaming real-time verdicts via Server-Sent Events (SSE)."
+      },
+      {
+        id: "proj-6",
+        category: "ai-fullstack",
+        tier: "Project 6 • Modern AI + Backend Engineering (Bonus Differentiator)",
+        difficultyBadge: "2026 Startup Favorite",
+        title: "LogSherlock AI — Production Log Anomaly Detector & Codebase RAG Copilot",
+        replaceNote: "Proves you can build real Backend AI Infrastructure (not a thin ChatGPT wrapper)",
+        stack: ["Java 17", "Spring Boot 3", "PostgreSQL + pgvector", "Redis Semantic Cache", "REST Streaming", "React"],
+        whyRecruitersCare: "Startups in 2026 love backend interns who can integrate AI into real backend workflows. Instead of a generic chat wrapper, LogSherlock ingests Java stack traces and markdown docs, chunks and stores embeddings in PostgreSQL (`pgvector`), caches similar error lookups in Redis, and pinpoints the exact file/line causing an exception.",
+        architectureFlow: "Error Stack Trace / Doc Upload -> Spring Boot Text Chunker -> Embedding API -> PostgreSQL `pgvector` Cosine Similarity Search (`<=>`) -> Redis Semantic Cache Check -> Structured JSON Root-Cause Diagnosis + Suggested Fix",
+        schema: "PostgreSQL (`pgvector`): `knowledge_chunks (id, repo_name, file_path, content_chunk, embedding VECTOR(768), metadata JSONB)` • `incident_reports (id, exception_hash UNIQUE, stack_trace, ai_diagnosis_json, resolved BOOLEAN)`",
+        interviewDefense: "Q: How did you keep AI API latency and cost low when the same `NullPointerException` happens 1,000 times in production? A: I compute a normalized hash of the exception class and top 5 stack frames (`exception_hash`) and cache the diagnosis in Redis/PostgreSQL, plus use `pgvector` cosine similarity to reuse resolutions for near-identical errors.",
+        milestones: [
+          { id: "p6-m1", text: "Set up PostgreSQL with the `pgvector` extension via Docker and build a Spring Boot document/codebase chunking pipeline" },
+          { id: "p6-m2", text: "Implement stack-trace deduplication (`SHA-256` fingerprint of top stack frames) and Redis caching to avoid redundant LLM calls" },
+          { id: "p6-m3", text: "Perform top-K hybrid retrieval (SQL keyword filter + `pgvector` cosine distance) to ground answers in actual repo files" },
+          { id: "p6-m4", text: "Build a React incident dashboard displaying stack-trace frequency, matched source files, and one-click patch diffs" }
+        ],
+        resumeBullet: "Built an AI-powered production log analyzer and codebase RAG backend in Java, Spring Boot, PostgreSQL (`pgvector`), and Redis, implementing stack-trace fingerprint deduplication and vector similarity retrieval to automate root-cause debugging."
+      }
+    ];
+
+    const READINESS_GATES = [
+      { id: "gate-1", text: "Solved 180–250+ quality DSA problems in Java across Arrays, Binary Search, Recursion, Trees, Graphs & DP" },
+      { id: "gate-2", text: "Built & deployed at least 2 Spring Boot + PostgreSQL + React/JS projects with live demo URLs" },
+      { id: "gate-3", text: "Every GitHub repository has an Architecture Diagram, API Endpoint Table, and `docker compose up` setup" },
+      { id: "gate-4", text: "1-Page ATS Resume (Jake's Resume template style) with quantified backend metrics and active GitHub/LinkedIn links" },
+      { id: "gate-5", text: "Can explain Internal Working of HashMap, JVM Memory, Spring IoC/DI, JWT Filter Chain, SQL Indexing & ACID clearly" },
+      { id: "gate-6", text: "Sending 10–15 targeted off-campus applications + 5 personalized engineer/founder cold messages every week" }
+    ];
+
+    const WALKTHROUGH_STEPS = {
+      "1": {
+        title: "Step 1: HTML Skeleton & Semantic Containers",
+        subtitle: "You already know HTML & CSS! Here is how the page skeleton is set up before JavaScript takes over.",
+        explanation: "Instead of hardcoding 90+ subtopics directly in HTML (which would be repetitive and hard to filter), we create clean, empty container `<div>` elements with unique `id` attributes like `id=\"roadmap-topics-container\"`. JavaScript targets those IDs and injects the cards dynamically.",
+        code: `<!-- 1. Filter Controls in HTML -->
+<input type="text" id="roadmap-search-input" placeholder="Search topic..." />
+
+<!-- 2. Empty Container where JS renders the Topic Cards -->
+<div id="roadmap-topics-container" class="space-y-4"></div>`,
+        nextPreview: "Next in Step 2: How we store all topics, subtopics, and checkboxes inside a JavaScript Array of Objects (State)."
+      },
+      "2": {
+        title: "Step 2: JavaScript Data Structures (Arrays of Objects & State)",
+        subtitle: "Think of JavaScript Objects like Java Classes/HashMaps, and JS Arrays like Java's ArrayList!",
+        explanation: "Since you already finished Arrays in Java, JS Arrays will feel super familiar. We store our roadmap in an array of topic objects, and keep a `state` object that remembers which subtopic IDs are checked (`completedSubtopics`), which tab is open (`activeTab`), and what filter is selected (`activeTrack`).",
+        code: `// Just like an ArrayList<Topic> in Java!
+const state = {
+  activeTab: 'roadmap',
+  activeTrack: 'all',
+  searchQuery: '',
+  // Pre-populated with your completed Java, Arrays, Binary Search & HTML/CSS IDs!
+  completedSubtopics: {
+    'dsa-arr-1': true,
+    'dsa-bs-1': true,
+    'fe-hc-1': true
+  }
+};`,
+        nextPreview: "Next in Step 3: How we loop over this array with `.filter()` and `.map()` to render HTML and attach click listeners."
+      },
+      "3": {
+        title: "Step 3: DOM Rendering & Event Delegation",
+        subtitle: "Turning your JavaScript state into interactive checkboxes and progress bars.",
+        explanation: "Whenever you click a checkbox or type in the search box, we update `state`, recalculate your completion percentage, and call `renderRoadmap()`. Using Event Delegation (one listener on the parent container), we detect which subtopic checkbox was clicked via `data-subtopic-id`.",
+        code: `// Event Delegation: 1 listener handles all 60+ subtopic checkboxes!
+document.getElementById('roadmap-topics-container').addEventListener('change', (event) => {
+  const checkbox = event.target.closest('.subtopic-checkbox');
+  if (!checkbox) return;
+
+  const subId = checkbox.dataset.subtopicId;
+  state.completedSubtopics[subId] = checkbox.checked; // 1. Mutate State
+  saveState();                                        // 2. Save to LocalStorage
+  renderAll();                                        // 3. Re-render UI & Progress Bar!
+});`,
+        nextPreview: "Next in Step 4: How `localStorage` saves your progress in the browser and what feature we can build together next!"
+      },
+      "4": {
+        title: "Step 4: LocalStorage Persistence & What We Can Add Next!",
+        subtitle: "Saving data in the browser and leveling up this app step-by-step.",
+        explanation: "Browser `localStorage` stores key-value strings on your device so your checked subtopics survive page refreshes. Always wrap `localStorage` in a `try / catch` block so strict browser privacy modes never crash your script. Once you learn Spring Boot later, you'll replace `localStorage` with a real `a REST API POST/GET request` call to PostgreSQL!",
+        code: `function saveState() {
+  try {
+    localStorage.setItem('fullstack_roadmap_v1', JSON.stringify(state));
+  } catch (err) {
+    // Fallback to in-memory state if storage is restricted
+  }
+}`,
+        nextPreview: "Ready for Step 2 of building your app? Tell me in chat if you'd like to add a Pomodoro DSA Study Timer, a Daily Coding Streak Calendar, or an Interactive Recursion Tree Visualizer next!"
+      }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE & STORAGE INITIALIZATION
+    // =========================================================================
+    const STORAGE_KEY = "java_backend_fullstack_roadmap_state_v2";
+
+    function getDefaultState() {
+      const completedSubtopics = {};
+      const expandedTopics = {};
+      INITIAL_ROADMAP.forEach((topic, idx) => {
+        // Expand Recursion and JavaScript Core by default since the user is starting them right now!
+        if (topic.id === "dsa-recursion-backtracking" || topic.id === "fe-javascript-core" || idx === 0) {
+          expandedTopics[topic.id] = true;
+        }
+        topic.subtopics.forEach((sub) => {
+          if (sub.done) {
+            completedSubtopics[sub.id] = true;
+          }
+        });
+      });
+
+      return {
+        activeTab: "projects",
+        projectCategory: "all",
+        expandedArch: {},
+        activeTrack: "all",
+        statusFilter: "all",
+        searchQuery: "",
+        completedSubtopics,
+        customSubtopics: {}, // topicId -> [{ id, title, difficulty, concepts, practice }]
+        expandedTopics,
+        completedMilestones: {},
+        completedGates: {},
+        dailyHours: 4,
+        walkthroughStep: "1"
+      };
+    }
+
+    let state = getDefaultState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            completedSubtopics: { ...getDefaultState().completedSubtopics, ...(parsed.completedSubtopics || {}) },
+            customSubtopics: parsed.customSubtopics || {},
+            expandedTopics: parsed.expandedTopics || getDefaultState().expandedTopics,
+            completedMilestones: parsed.completedMilestones || {},
+            completedGates: parsed.completedGates || {}
+          };
+        }
+      } catch (e) {
+        state = getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in sandboxed contexts
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-lg border border-indigo-400/40 transition-all duration-300";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 250);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getAllSubtopicsForTopic(topic) {
+      const custom = state.customSubtopics[topic.id] || [];
+      return [...topic.subtopics, ...custom];
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+    function renderHeaderMetrics() {
+      let totalSubs = 0;
+      let doneSubs = 0;
+
+      INITIAL_ROADMAP.forEach((topic) => {
+        const subs = getAllSubtopicsForTopic(topic);
+        subs.forEach((s) => {
+          totalSubs++;
+          if (state.completedSubtopics[s.id]) doneSubs++;
+        });
+      });
+
+      const pct = totalSubs > 0 ? Math.round((doneSubs / totalSubs) * 100) : 0;
+      document.getElementById("header-subtopics-count").textContent = `${doneSubs} / ${totalSubs}`;
+      document.getElementById("header-progress-bar").style.width = `${pct}%`;
+      document.getElementById("header-progress-pct").textContent = `${pct}%`;
+
+      // Count completed projects (a project is counted built when all its milestones are checked)
+      let builtProjects = 0;
+      PROJECTS_DATA.forEach((proj) => {
+        const allDone = proj.milestones.every((m) => state.completedMilestones[m.id]);
+        if (allDone) builtProjects++;
+      });
+      document.getElementById("header-projects-count").textContent = `${builtProjects} / ${PROJECTS_DATA.length}`;
+    }
+
+    function renderTrackSummaries() {
+      const tracks = [
+        { key: "dsa", name: "1. DSA in Java", color: "from-amber-500 to-orange-500", text: "text-amber-300" },
+        { key: "frontend", name: "2. Frontend (HTML/CSS/JS/React)", color: "from-sky-500 to-indigo-500", text: "text-sky-300" },
+        { key: "backend", name: "3. Java & Spring Boot Backend", color: "from-emerald-500 to-teal-500", text: "text-emerald-300" },
+        { key: "db-sys", name: "4. SQL, Redis, Docker & LLD", color: "from-purple-500 to-pink-500", text: "text-purple-300" }
+      ];
+
+      const grid = document.getElementById("track-summary-grid");
+      grid.innerHTML = tracks.map((t) => {
+        let total = 0;
+        let done = 0;
+        INITIAL_ROADMAP.filter((item) => item.track === t.key).forEach((topic) => {
+          getAllSubtopicsForTopic(topic).forEach((s) => {
+            total++;
+            if (state.completedSubtopics[s.id]) done++;
+          });
+        });
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold ${t.text} truncate pr-2">${t.name}</span>
+              <span class="font-mono font-bold text-white">${done}/${total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${t.color} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById("roadmap-topics-container");
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filteredTopics = INITIAL_ROADMAP.filter((topic) => {
+        if (state.activeTrack !== "all" && topic.track !== state.activeTrack) return false;
+        const subs = getAllSubtopicsForTopic(topic);
+        const matchingSubs = subs.filter((s) => {
+          const isDone = !!state.completedSubtopics[s.id];
+          if (state.statusFilter === "completed" && !isDone) return false;
+          if (state.statusFilter === "pending" && isDone) return false;
+          if (!query) return true;
+          return (
+            topic.title.toLowerCase().includes(query) ||
+            s.title.toLowerCase().includes(query) ||
+            (s.concepts && s.concepts.toLowerCase().includes(query)) ||
+            (s.practice && s.practice.toLowerCase().includes(query))
+          );
+        });
+        return matchingSubs.length > 0;
+      });
+
+      if (filteredTopics.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center space-y-3">
+            <p class="text-sm text-slate-300 font-semibold">No topics or subtopics match your current filter.</p>
+            <button type="button" id="reset-filters-inline-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition">
+              Show All Topics
+            </button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("reset-filters-inline-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.activeTrack = "all";
+            state.statusFilter = "all";
+            state.searchQuery = "";
+            document.getElementById("roadmap-search-input").value = "";
+            document.getElementById("status-filter-select").value = "all";
+            updateTrackFilterPills();
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      container.innerHTML = filteredTopics.map((topic) => {
+        const allSubs = getAllSubtopicsForTopic(topic);
+        const doneCount = allSubs.filter((s) => state.completedSubtopics[s.id]).length;
+        const pct = allSubs.length > 0 ? Math.round((doneCount / allSubs.length) * 100) : 0;
+        const isExpanded = !!state.expandedTopics[topic.id] || query.length > 0;
+
+        const visibleSubs = allSubs.filter((s) => {
+          const isDone = !!state.completedSubtopics[s.id];
+          if (state.statusFilter === "completed" && !isDone) return false;
+          if (state.statusFilter === "pending" && isDone) return false;
+          if (!query) return true;
+          return (
+            topic.title.toLowerCase().includes(query) ||
+            s.title.toLowerCase().includes(query) ||
+            (s.concepts && s.concepts.toLowerCase().includes(query)) ||
+            (s.practice && s.practice.toLowerCase().includes(query))
+          );
+        });
+
+        let badgeClass = "bg-slate-800 text-slate-300 border-slate-700";
+        if (pct === 100) {
+          badgeClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+        } else if (topic.badge.includes("In Progress")) {
+          badgeClass = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        } else if (topic.track === "backend") {
+          badgeClass = "bg-indigo-500/15 text-indigo-300 border-indigo-500/30";
+        }
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden border ${pct === 100 ? 'border-emerald-500/40' : 'border-slate-800'}">
+            <!-- Topic Header Bar -->
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-800/40 transition topic-toggle-header" data-topic-id="${topic.id}">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300">${escapeHtml(topic.trackLabel)}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                    ${pct === 100 ? '100% Completed' : escapeHtml(topic.badge)}
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-mono">&bull; ~${topic.estHours} hrs</span>
+                  <span class="text-[11px] text-indigo-300 font-medium hidden md:inline">&bull; ${escapeHtml(topic.priority)}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <span>${escapeHtml(topic.title)}</span>
+                </h3>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-400 transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-slate-200">${doneCount}/${allSubs.length}</span>
+                </div>
+                <button type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700" aria-label="Toggle subtopics">
+                  ${isExpanded ? 'Hide &#9650;' : 'Subtopics &#9660;'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable Subtopics Body -->
+            <div class="${isExpanded ? 'block' : 'hidden'} border-t border-slate-800/90 bg-slate-950/60 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800/80">
+                <p class="text-xs text-slate-300"><strong class="text-indigo-300">Why this matters:</strong> ${escapeHtml(topic.whyItMatters)}</p>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="complete-topic" data-topic-id="${topic.id}" class="topic-bulk-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                    Check All
+                  </button>
+                  <button type="button" data-action="reset-topic" data-topic-id="${topic.id}" class="topic-bulk-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    Uncheck All
+                  </button>
+                </div>
+              </div>
+
+              <!-- Subtopics List -->
+              <div class="divide-y divide-slate-800/70 border border-slate-800/90 rounded-xl overflow-hidden">
+                ${visibleSubs.map((sub) => {
+                  const checked = !!state.completedSubtopics[sub.id];
+                  let diffColor = "text-emerald-400 bg-emerald-500/10 border-emerald-500/20";
+                  if (sub.difficulty === "Medium") diffColor = "text-amber-300 bg-amber-500/10 border-amber-500/20";
+                  if (sub.difficulty === "Hard") diffColor = "text-rose-300 bg-rose-500/10 border-rose-500/20";
+
+                  return `
+                    <label class="subtopic-row flex items-start gap-3.5 p-3.5 cursor-pointer ${checked ? 'bg-emerald-950/15' : 'bg-slate-900/40'}">
+                      <input
+                        type="checkbox"
+                        data-subtopic-id="${sub.id}"
+                        class="subtopic-checkbox mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0"
+                        ${checked ? 'checked' : ''}
+                      />
+                      <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-xs sm:text-sm font-semibold ${checked ? 'line-through text-slate-400' : 'text-white'}">
+                            ${escapeHtml(sub.title)}
+                          </span>
+                          <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${diffColor}">
+                            ${escapeHtml(sub.difficulty)}
+                          </span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs pt-0.5">
+                          <div class="text-slate-400">
+                            <span class="text-slate-300 font-medium">Key Sub-Concepts:</span> ${escapeHtml(sub.concepts)}
+                          </div>
+                          <div class="text-slate-400">
+                            <span class="text-indigo-300 font-medium">Practice / Milestone:</span> ${escapeHtml(sub.practice)}
+                          </div>
+                        </div>
+                      </div>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Add Custom Subtopic Input -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                <input
+                  type="text"
+                  id="custom-sub-input-${topic.id}"
+                  placeholder="Add your own subtopic or practice problem to ${escapeHtml(topic.title.split('.')[1] || topic.title)}..."
+                  class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                />
+                <button
+                  type="button"
+                  data-add-custom-topic="${topic.id}"
+                  class="add-custom-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition shrink-0"
+                >
+                  + Add Subtopic
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects-container");
+      const activeCat = state.projectCategory || "all";
+
+      document.querySelectorAll(".proj-cat-pill").forEach((pill) => {
+        if (pill.dataset.projCat === activeCat) {
+          pill.className = "proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white whitespace-nowrap transition";
+        } else {
+          pill.className = "proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition";
+        }
+      });
+
+      const visibleProjects = PROJECTS_DATA.filter(
+        (p) => activeCat === "all" || p.category === activeCat
+      );
+
+      container.innerHTML = visibleProjects.map((proj) => {
+        const doneCount = proj.milestones.filter((m) => state.completedMilestones[m.id]).length;
+        const pct = Math.round((doneCount / proj.milestones.length) * 100);
+        const showDefense = !!state.expandedArch?.[proj.id];
+
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border ${pct === 100 ? 'border-emerald-500/50' : 'border-slate-800'}">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-mono font-semibold text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30">
+                    ${escapeHtml(proj.tier)}
+                  </span>
+                  <span class="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                    ${escapeHtml(proj.difficultyBadge)}
+                  </span>
+                </div>
+                <span class="font-mono text-xs font-bold ${pct === 100 ? 'text-emerald-400' : 'text-slate-300'}">${doneCount}/${proj.milestones.length} (${pct}%)</span>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(proj.title)}</h3>
+                <p class="text-[11px] font-medium text-amber-300 mt-0.5">&#9733; Stand-Out Upgrade: ${escapeHtml(proj.replaceNote)}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${proj.stack.map((tech) => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700">${escapeHtml(tech)}</span>`).join("")}
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Why this makes you stand out:</strong> ${escapeHtml(proj.whyRecruitersCare)}
+              </p>
+
+              <!-- System Architecture Request Flow -->
+              <div class="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-xs font-mono text-indigo-200 leading-relaxed">
+                <span class="text-indigo-300 font-semibold block mb-1 uppercase tracking-wider text-[10px]">Request &amp; System Architecture Flow:</span>
+                ${escapeHtml(proj.architectureFlow)}
+              </div>
+
+              <!-- Database & Storage Schema -->
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-300 leading-relaxed">
+                <span class="text-emerald-400 font-semibold block mb-1 uppercase tracking-wider text-[10px]">Production Database &amp; Cache Schema:</span>
+                ${escapeHtml(proj.schema)}
+              </div>
+
+              <!-- Interview Defense Q&A Toggle -->
+              <div class="border border-amber-500/30 rounded-xl overflow-hidden bg-amber-950/15">
+                <button
+                  type="button"
+                  data-toggle-defense="${proj.id}"
+                  class="toggle-defense-btn w-full px-3.5 py-2 text-left text-xs font-semibold text-amber-300 hover:bg-amber-500/10 flex items-center justify-between transition"
+                >
+                  <span>Interview Defense: Tough Question Recruiters Will Ask</span>
+                  <span class="font-mono text-[11px]">${showDefense ? 'Hide ▲' : 'Reveal Answer ▼'}</span>
+                </button>
+                <div class="${showDefense ? 'block' : 'hidden'} px-3.5 pb-3 pt-1 text-xs text-slate-200 border-t border-amber-500/20 leading-relaxed">
+                  ${escapeHtml(proj.interviewDefense)}
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-200">Engineering Build Checklist:</span>
+                  <button
+                    type="button"
+                    data-complete-project="${proj.id}"
+                    class="complete-proj-btn text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 transition"
+                  >
+                    ${pct === 100 ? 'Reset Milestones' : 'Check All Milestones'}
+                  </button>
+                </div>
+                ${proj.milestones.map((m) => {
+                  const checked = !!state.completedMilestones[m.id];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/70 cursor-pointer text-xs">
+                      <input
+                        type="checkbox"
+                        data-milestone-id="${m.id}"
+                        class="project-milestone-checkbox mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+                        ${checked ? 'checked' : ''}
+                      />
+                      <span class="${checked ? 'line-through text-slate-400' : 'text-slate-200'}">${escapeHtml(m.text)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Quantified ATS Resume Bullet (Ready to Copy)</span>
+                <button
+                  type="button"
+                  data-copy-bullet="${escapeHtml(proj.resumeBullet)}"
+                  class="copy-bullet-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 transition"
+                >
+                  Copy Bullet
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 italic bg-slate-900/90 p-2.5 rounded-lg border border-slate-800">
+                "&bull; ${escapeHtml(proj.resumeBullet)}"
+              </p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInternshipPlaybook() {
+      const hrs = Number(state.dailyHours) || 4;
+      const weekly = hrs * 7;
+      document.getElementById("hours-readout").textContent = `${hrs.toFixed(1)} hrs / day (${weekly.toFixed(0)}h / wk)`;
+
+      const splits = [
+        { label: "DSA in Java (Recursion -> Trees -> Graphs -> DP + 2 Problems/Day)", ratio: 0.35, color: "bg-amber-500" },
+        { label: "Backend Core (Core Java -> Spring Boot -> JPA -> PostgreSQL -> Redis)", ratio: 0.40, color: "bg-emerald-500" },
+        { label: "Frontend Bridge (JavaScript ES6+ -> DOM -> Fetch -> React Essentials)", ratio: 0.15, color: "bg-sky-500" },
+        { label: "Portfolio Projects, Git Commits & Off-Campus Cold Outreach", ratio: 0.10, color: "bg-purple-500" }
+      ];
+
+      document.getElementById("time-allocation-cards").innerHTML = splits.map((s) => {
+        const daily = (hrs * s.ratio).toFixed(1);
+        const wk = (weekly * s.ratio).toFixed(1);
+        return `
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-200 font-medium">${s.label}</span>
+              <span class="font-mono font-bold text-white shrink-0 ml-2">${daily}h/day (${wk}h/wk)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${s.color}" style="width: ${s.ratio * 100}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateDmPreview();
+
+      const gatesContainer = document.getElementById("readiness-gates-list");
+      gatesContainer.innerHTML = READINESS_GATES.map((g) => {
+        const checked = !!state.completedGates[g.id];
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/60 border border-slate-800 cursor-pointer text-xs">
+            <input
+              type="checkbox"
+              data-gate-id="${g.id}"
+              class="gate-checkbox mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+              ${checked ? 'checked' : ''}
+            />
+            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-200 font-medium'}">${escapeHtml(g.text)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function updateDmPreview() {
+      const name = (document.getElementById("dm-name")?.value || "Alex").trim();
+      const recipient = (document.getElementById("dm-recipient")?.value || "Hiring Manager").trim();
+      const company = (document.getElementById("dm-company")?.value || "your team").trim();
+      const project = document.getElementById("dm-project")?.value || "a Spring Boot + PostgreSQL backend service";
+
+      const text = `Subject: Software Engineering Intern (Backend / Full-Stack) — Java & Spring Boot | ${name}\n\nHi ${recipient},\n\nI've been following ${company}'s engineering work and noticed your team builds high-scale backend services.\n\nI'm a Full-Stack developer with a strong focus on Java Backend engineering. Recently, I built ${project} (live demo + Dockerized GitHub repo linked below), and I've solved 200+ DSA problems in Java.\n\nI'd love to contribute as a Backend / Full-Stack Intern at ${company}. Could I share my 1-page resume or a 2-minute architecture walkthrough of my project?\n\nBest regards,\n${name}\nGitHub: github.com/${name.toLowerCase().replace(/[^a-z0-9]/g, "")} | Portfolio: [Live Link]`;
+
+      const preview = document.getElementById("dm-preview-box");
+      if (preview) preview.textContent = text;
+    }
+
+    function renderWalkthrough() {
+      const stepKey = state.walkthroughStep || "1";
+      const stepData = WALKTHROUGH_STEPS[stepKey] || WALKTHROUGH_STEPS["1"];
+
+      document.querySelectorAll(".step-tab-btn").forEach((btn) => {
+        if (btn.dataset.step === stepKey) {
+          btn.className = "step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white transition";
+        } else {
+          btn.className = "step-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition";
+        }
+      });
+
+      const container = document.getElementById("walkthrough-step-content");
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(stepData.title)}</h3>
+            <p class="text-xs text-purple-300 font-medium mt-0.5">${escapeHtml(stepData.subtitle)}</p>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(stepData.explanation)}</p>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+            <pre class="text-xs font-mono text-emerald-300 leading-relaxed">${escapeHtml(stepData.code)}</pre>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-purple-200 font-medium">${escapeHtml(stepData.nextPreview)}</p>
+            ${
+              Number(stepKey) < 4
+                ? `<button type="button" id="next-walkthrough-step-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shrink-0 transition">Next Step &rarr;</button>`
+                : `<button type="button" id="back-to-roadmap-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shrink-0 transition">Explore Full Roadmap</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      const nextBtn = document.getElementById("next-walkthrough-step-btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          state.walkthroughStep = String(Number(stepKey) + 1);
+          saveState();
+          renderWalkthrough();
+        });
+      }
+      const backBtn = document.getElementById("back-to-roadmap-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          switchTab("roadmap");
+        });
+      }
+    }
+
+    function updateTrackFilterPills() {
+      document.querySelectorAll(".track-pill").forEach((pill) => {
+        if (pill.dataset.track === state.activeTrack) {
+          pill.className = "track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap transition";
+        } else {
+          pill.className = "track-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap transition";
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      const views = ["roadmap", "projects", "internship", "walkthrough"];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          el.classList.toggle("hidden", v !== tabName);
+        }
+      });
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-slate-800/70";
+        }
+      });
+    }
+
+    function renderAll() {
+      renderHeaderMetrics();
+      renderTrackSummaries();
+      renderRoadmap();
+      renderProjects();
+      renderInternshipPlaybook();
+      renderWalkthrough();
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copied!");
+      }
+      ta.remove();
+    }
+
+    // =========================================================================
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      switchTab(state.activeTab || "roadmap");
+      updateTrackFilterPills();
+      document.getElementById("daily-hours-slider").value = state.dailyHours || 4;
+      renderAll();
+
+      // Main Navigation Tabs
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Track Filter Pills
+      document.getElementById("track-filter-container").addEventListener("click", (e) => {
+        const pill = e.target.closest(".track-pill");
+        if (!pill) return;
+        state.activeTrack = pill.dataset.track;
+        updateTrackFilterPills();
+        saveState();
+        renderRoadmap();
+      });
+
+      // Search Input
+      const searchInput = document.getElementById("roadmap-search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+        renderRoadmap();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderRoadmap();
+      });
+
+      // Status Filter Select
+      document.getElementById("status-filter-select").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        saveState();
+        renderRoadmap();
+      });
+
+      // Expand / Collapse All
+      document.getElementById("expand-all-btn").addEventListener("click", () => {
+        INITIAL_ROADMAP.forEach((t) => { state.expandedTopics[t.id] = true; });
+        saveState();
+        renderRoadmap();
+      });
+      document.getElementById("collapse-all-btn").addEventListener("click", () => {
+        state.expandedTopics = {};
+        saveState();
+        renderRoadmap();
+      });
+
+      // Reset Progress to Default Baseline
+      const handleReset = () => {
+        state = getDefaultState();
+        saveState();
+        searchInput.value = "";
+        document.getElementById("status-filter-select").value = "all";
+        updateTrackFilterPills();
+        renderAll();
+        showToast("Reset to your starting baseline (Java, Arrays, Binary Search, HTML/CSS done)!");
+      };
+      document.getElementById("reset-progress-btn").addEventListener("click", handleReset);
+      document.getElementById("reset-progress-btn-desktop").addEventListener("click", handleReset);
+
+      // Roadmap Container Delegation (Expand Topic, Subtopic Checkboxes, Bulk Check, Custom Subtopic)
+      const roadmapContainer = document.getElementById("roadmap-topics-container");
+      roadmapContainer.addEventListener("click", (e) => {
+        const header = e.target.closest(".topic-toggle-header");
+        if (header) {
+          const topicId = header.dataset.topicId;
+          state.expandedTopics[topicId] = !state.expandedTopics[topicId];
+          saveState();
+          renderRoadmap();
+          return;
+        }
+
+        const bulkBtn = e.target.closest(".topic-bulk-btn");
+        if (bulkBtn) {
+          const topicId = bulkBtn.dataset.topicId;
+          const markDone = bulkBtn.dataset.action === "complete-topic";
+          const topic = INITIAL_ROADMAP.find((t) => t.id === topicId);
+          if (topic) {
+            getAllSubtopicsForTopic(topic).forEach((s) => {
+              state.completedSubtopics[s.id] = markDone;
+            });
+            saveState();
+            renderAll();
+            showToast(markDone ? `Completed all subtopics in ${topic.title}!` : `Reset subtopics in ${topic.title}`);
+          }
+          return;
+        }
+
+        const addCustomBtn = e.target.closest(".add-custom-sub-btn");
+        if (addCustomBtn) {
+          const topicId = addCustomBtn.dataset.addCustomTopic;
+          const input = document.getElementById(`custom-sub-input-${topicId}`);
+          const text = (input?.value || "").trim();
+          if (!text) {
+            showToast("Type a subtopic or problem name first!");
+            return;
+          }
+          if (!state.customSubtopics[topicId]) state.customSubtopics[topicId] = [];
+          const newId = `custom-${topicId}-${Date.now()}`;
+          state.customSubtopics[topicId].push({
+            id: newId,
+            title: text,
+            difficulty: "Custom",
+            concepts: "Personal study target",
+            practice: "Added by you"
+          });
+          input.value = "";
+          saveState();
+          renderAll();
+          showToast("Added custom subtopic!");
+        }
+      });
+
+      roadmapContainer.addEventListener("change", (e) => {
+        const cb = e.target.closest(".subtopic-checkbox");
+        if (!cb) return;
+        const subId = cb.dataset.subtopicId;
+        state.completedSubtopics[subId] = cb.checked;
+        saveState();
+        renderHeaderMetrics();
+        renderTrackSummaries();
+        renderRoadmap();
+      });
+
+      // Projects Container Delegation
+      const projectsContainer = document.getElementById("projects-container");
+      projectsContainer.addEventListener("change", (e) => {
+        const cb = e.target.closest(".project-milestone-checkbox");
+        if (!cb) return;
+        state.completedMilestones[cb.dataset.milestoneId] = cb.checked;
+        saveState();
+        renderHeaderMetrics();
+        renderProjects();
+      });
+      const projCatContainer = document.getElementById("project-category-filters");
+      if (projCatContainer) {
+        projCatContainer.addEventListener("click", (e) => {
+          const pill = e.target.closest(".proj-cat-pill");
+          if (!pill) return;
+          state.projectCategory = pill.dataset.projCat;
+          saveState();
+          renderProjects();
+        });
+      }
+
+      projectsContainer.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest(".copy-bullet-btn");
+        if (copyBtn) {
+          copyTextToClipboard(copyBtn.dataset.copyBullet, "ATS Resume Bullet copied to clipboard!");
+          return;
+        }
+
+        const defenseBtn = e.target.closest(".toggle-defense-btn");
+        if (defenseBtn) {
+          const pid = defenseBtn.dataset.toggleDefense;
+          if (!state.expandedArch) state.expandedArch = {};
+          state.expandedArch[pid] = !state.expandedArch[pid];
+          saveState();
+          renderProjects();
+          return;
+        }
+
+        const completeProjBtn = e.target.closest(".complete-proj-btn");
+        if (completeProjBtn) {
+          const pid = completeProjBtn.dataset.completeProject;
+          const proj = PROJECTS_DATA.find((p) => p.id === pid);
+          if (proj) {
+            const allDone = proj.milestones.every((m) => state.completedMilestones[m.id]);
+            proj.milestones.forEach((m) => {
+              state.completedMilestones[m.id] = !allDone;
+            });
+            saveState();
+            renderHeaderMetrics();
+            renderProjects();
+            showToast(!allDone ? `Marked all milestones complete for ${proj.title}!` : `Reset milestones for ${proj.title}`);
+          }
+        }
+      });
+
+      // Internship Playbook Controls
+      const slider = document.getElementById("daily-hours-slider");
+      slider.addEventListener("input", () => {
+        state.dailyHours = Number(slider.value);
+        saveState();
+        renderInternshipPlaybook();
+      });
+
+      ["dm-name", "dm-recipient", "dm-company", "dm-project"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", updateDmPreview);
+          el.addEventListener("change", updateDmPreview);
+        }
+      });
+
+      document.getElementById("copy-dm-btn").addEventListener("click", () => {
+        const text = document.getElementById("dm-preview-box")?.textContent || "";
+        copyTextToClipboard(text, "Outreach message copied to clipboard!");
+      });
+
+      document.getElementById("readiness-gates-list").addEventListener("change", (e) => {
+        const cb = e.target.closest(".gate-checkbox");
+        if (!cb) return;
+        state.completedGates[cb.dataset.gateId] = cb.checked;
+        saveState();
+        renderInternshipPlaybook();
+      });
+
+      // Walkthrough Step Tabs
+      document.getElementById("walkthrough-step-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".step-tab-btn");
+        if (!btn) return;
+        state.walkthroughStep = btn.dataset.step;
+        saveState();
+        renderWalkthrough();
+      });
+    });
+  </script>
+</body>
+</html>
